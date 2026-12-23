@@ -101,3 +101,9 @@ body{background:#eceae6}
 .card:nth-child(9) .front{background:linear-gradient(165deg,#6f9ec4,#47749c 70%)}
 .card:nth-child(10) .front{background:linear-gradient(165deg,#d8b7c3,#b08395 70%)}
 @media(max-width:900px){.deck-arrow{display:none}.deck{padding:10px 7vw 26px}}
+
+/* FAQ question + answer black on white cards */
+.faq-sec .faq-item{background:#fff;border-radius:22px;margin-top:12px;border:0;overflow:hidden}
+.faq-sec .faq-q{color:#111;padding:22px 22px}
+.faq-sec .faq-q span{background:#E6C6FF;color:#e8491d;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.faq-sec .faq-a p{color:#111;padding:0 22px 24px}
