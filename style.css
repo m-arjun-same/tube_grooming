@@ -598,3 +598,42 @@ html.lenis,html.lenis body{height:auto}
 /* GSAP owns transforms when loaded — CSS transitions would fight it */
 html.gsap-on .hcard,html.gsap-on .size,html.gsap-on .tag,html.gsap-on .regular,
 html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap-on .reveal{transition:none}
+
+/* Fluffy hero */
+.hero-fluffy{background:#000;color:#fff;min-height:100svh;position:relative;overflow:hidden;padding:110px 4vw 0;text-align:left}
+.fluffy-dog{position:absolute;right:16%;bottom:0;height:96%;width:auto;max-width:none;z-index:2;pointer-events:none}
+.fluffy-left{position:relative;z-index:3;max-width:560px}
+.fluffy-title{font-family:var(--font-b);font-weight:600;font-size:clamp(44px,5.2vw,84px);line-height:1.02;letter-spacing:-.02em}
+.fluffy-title .ht-line{display:block}
+.hero-fluffy .hero-sub{color:#d8d8d8;max-width:380px;margin:22px 0 26px;font-size:16px}
+.fluffy-book{display:inline-flex;align-items:center;gap:16px;background:#e8491d;color:#fff;font-weight:700;
+ padding:10px 10px 10px 26px;border-radius:99px;font-size:17px}
+.fluffy-book i{width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-style:normal}
+.fluffy-stat{margin-top:64px;display:flex;width:fit-content;gap:14px;align-items:center;background:rgba(255,255,255,.14);
+ backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 20px}
+.fluffy-stat b{font-size:26px}.fluffy-stat span{font-size:13px;color:#e8e8e8;line-height:1.35}
+.fluffy-corner{margin-top:56px;font-size:13px;color:#cfcfcf;line-height:1.45}
+.fluffy-corner.r{position:absolute;right:4vw;bottom:150px;z-index:3;text-align:right;margin:0}
+.fluffy-label{position:absolute;top:104px;z-index:3;font-size:13px;line-height:1.4;color:#eee}
+.fluffy-label.l1{right:31%}.fluffy-label.l2{right:4vw;text-align:right}
+.fluffy-card{position:absolute;right:4vw;top:190px;z-index:4;width:min(340px,30vw);background:#fff;color:#111;
+ border-radius:26px;padding:14px 14px 18px;display:block}
+.fluffy-card img{width:100%;height:230px;object-fit:cover;object-position:70% 50%;border-radius:18px;display:block}
+.fluffy-read{position:absolute;right:30px;top:222px;background:#fff;border-radius:99px;padding:5px 14px;font-size:12px;font-weight:600}
+.fluffy-card-foot{display:block;text-align:right;padding:14px 6px 0}
+.fluffy-card-foot b{font-size:19px;display:block}.fluffy-card-foot span{font-size:16px}
+.fluffy-card-foot small{display:block;color:#666;margin-top:6px;font-size:12.5px}
+.fluffy-word{position:absolute;left:0;right:0;bottom:-.16em;z-index:1;text-align:center;font-family:var(--font-b);
+ font-weight:800;font-size:15.5vw;line-height:.9;letter-spacing:.01em;white-space:nowrap;
+ background:linear-gradient(#fff,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:900px){
+ .hero-fluffy{padding:96px 20px 0;min-height:auto;display:flex;flex-direction:column}
+ .fluffy-left{order:1}.fluffy-dog{order:2}.fluffy-card{order:3}.fluffy-corner.r{order:4}.fluffy-word{order:5}
+ .fluffy-dog{position:relative;right:auto;height:auto;width:112%;margin:8px -6% 0;z-index:2}
+ .fluffy-label{display:none}
+ .fluffy-card{position:relative;right:auto;top:auto;width:100%;margin:-70px 0 0;z-index:4}
+ .fluffy-card img{height:200px}.fluffy-read{top:192px}
+ .fluffy-stat{margin-top:30px}.fluffy-corner{margin-top:26px}
+ .fluffy-corner.r{position:static;text-align:left;margin:22px 0 0}
+ .fluffy-word{position:relative;font-size:16.5vw;margin-top:18px}
+}
