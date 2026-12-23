@@ -849,3 +849,7 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
  .gc-action p{font-size:13px}
  .gc-action .btn{padding:11px 18px}
 }
+
+#gcImg{transition:opacity .25s}
+@keyframes cardFlip{0%{transform:rotateY(0)}40%{transform:rotateY(-7deg) scale(.985)}100%{transform:rotateY(0)}}
+.card-flip{animation:cardFlip .55s ease}

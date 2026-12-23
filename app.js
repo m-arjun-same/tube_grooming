@@ -57,11 +57,18 @@ function showPet(i) {
     Nails:'Nail clip and file, smooth finish.', Ears:'Ear and eye clean, gentle wipes.', Teeth:'Teeth brushing for fresh breath.',
     Trim:'Wing and feather trim, careful and calm.', Beak:'Beak filing, gentle hands.', Brush:'Brush-out for soft, tangle-free coat.' };
   const BOOK = { Wash:0, Cut:1, Nails:2, Ears:2, Teeth:3, Trim:3, Beak:3, Brush:2 };
+  const TIMG = { Wash:'assets/s08.jpg', Cut:'assets/s09.webp', Nails:'assets/s03.webp', Ears:'assets/s11.jpg', Teeth:'assets/s04.jpg', Trim:'assets/s16.jpg', Beak:'assets/s16.jpg', Brush:'assets/s11.jpg' };
+  const TSTICK = { Wash:'Warm<br>wash!', Cut:'Fresh<br>cut!', Nails:'Smooth<br>paws!', Ears:'Clean<br>ears!', Teeth:'Fresh<br>breath!', Trim:'Neat<br>feathers!', Beak:'Gentle<br>beak!', Brush:'Soft<br>coat!' };
   $$('#gcDone button').forEach(b => b.addEventListener('click', () => {
     $$('#gcDone button').forEach(x => x.classList.toggle('active', x === b));
     $('#gcInfo').textContent = b.dataset.t + ' — ' + (INFO[b.dataset.t] || 'Included in this groom.');
     $('#gcBook').href = 'booking.html?service=' + (BOOK[b.dataset.t] ?? 3);
     $('#gcBook').textContent = 'Book with ' + b.dataset.t + ' →';
+    const img = $('#gcImg'), card = $('#groomCard');
+    img.style.opacity = '0';
+    setTimeout(() => { img.src = TIMG[b.dataset.t] || p.img; img.onload = () => img.style.opacity = '1'; setTimeout(() => img.style.opacity = '1', 350); }, 180);
+    $('#gcSticker').innerHTML = TSTICK[b.dataset.t] || p.sticker;
+    card.classList.remove('card-flip'); void card.offsetWidth; card.classList.add('card-flip');
   }));
 }
 function pickPet(i) {
