@@ -765,3 +765,18 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
  .gc-action p{text-align:center}
  .gc-action .btn{justify-content:center;text-align:center}
 }
+
+/* diary smaller on mobile */
+@media(max-width:640px){
+ .groom-card-wrap{max-width:340px;margin:0 auto}
+ .groom-card{padding:16px 16px 18px;border-radius:22px}
+ .gc-body figure img{height:185px;border-width:7px}
+ .sticker{top:148px;width:56px;height:56px;font-size:11px}
+ .groom-card dd{font-size:17px}
+ .groom-card dt{font-size:10px}
+ .groom-card dl div{padding:7px 0}
+ .done button{padding:6px 11px;font-size:12px}
+ .gc-action p{font-size:14px}
+ .card-tabs{left:16px}
+ .ct{padding:8px 12px 20px;font-size:13px}
+}
