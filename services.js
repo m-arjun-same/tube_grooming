@@ -18,7 +18,7 @@ const TREATMENTS = [
   { name: 'Haircut / shave', tag: 'Keeps the cut fresh', photo: 'assets/s09.webp',
     includes: ['Cut or shave to your notes', 'Brushing', 'Perfume finish'],
     prices: [150, 150, 170, 190], times: [60, 60, 60, 75] },
-  { name: 'Basic groom', tag: 'Everything but the cut', photo: 'assets/s10.jpg',
+  { name: 'Basic groom', tag: 'Everything but the cut', photo: 'assets/s11.jpg',
     includes: ['Wash & blowdry', 'Nail clip & file', 'Ear & eye clean', 'Brushing & perfume'],
     prices: [180, 185, 215, 249], times: [45, 60, 75, 90],
     note: 'Not for kittens under 6 months.' },
@@ -73,23 +73,12 @@ $$('.card').forEach(card => {
   card.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(card); }
   });
-  // desktop tilt
-  if (matchMedia('(hover:hover)').matches && !reduced) {
-    card.addEventListener('mousemove', e => {
-      if (card.classList.contains('flipped')) return;
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 9}deg) translateY(-8px)`;
-    });
-    card.addEventListener('mouseleave', () => card.style.transform = '');
-  }
 });
 
 /* entrance */
 if (window.gsap && !reduced) {
   gsap.from('.deck-title, .deck-sub', { y: 50, opacity: 0, duration: .9, ease: 'power3.out', stagger: .12 });
-  gsap.from('.card', { y: 130, opacity: 0, rotate: i => (i - 1.5) * 3, duration: 1.05,
-    ease: 'power3.out', stagger: .13, delay: .25, clearProps: 'transform' });
+  gsap.from('.card', { y: 60, duration: .8, ease: 'power3.out', stagger: .1, delay: .2, clearProps: 'transform' });
 }
 
 /* FAQ accordion */
