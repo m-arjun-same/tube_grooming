@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="page-wipe"><span>groom&amp;go</span></div>
@@ -133,34 +133,34 @@
 <section class="card-sec">
   <div class="card-grid">
     <div class="card-copy reveal">
-      <h2 class="h2">Every pet<br>gets a card</h2>
-      <p class="sub left">Tell us once — coat, cut, quirks and all — and it stays on your pet's card for every visit. Same care, every time the van rolls up.</p>
-      <p class="hand hand-blue">Meet a few regulars</p>
+      <h2 class="h2">Meet our<br>groomers</h2>
+      <p class="sub left">Pick your pet — see exactly what our groomers do, how long it takes and what it costs. All inside the van, at your door.</p>
+      <p class="hand hand-blue">Who are we grooming today?</p>
       <div class="regulars" role="tablist" aria-label="Example groom cards">
-        <button class="regular active" data-pet="0" style="--c:#E6C6FF"><img src="assets/s03.webp" alt=""><strong>Milo</strong><small>Persian cat</small></button>
-        <button class="regular" data-pet="1" style="--c:#FFD9B8"><img src="assets/s07.jpg" alt=""><strong>Coco</strong><small>Yorkie</small></button>
-        <button class="regular" data-pet="2" style="--c:#ADFAB5"><img src="assets/s12.jpg" alt=""><strong>Simba</strong><small>Golden</small></button>
-        <button class="regular" data-pet="3" style="--c:#C9D4FF"><img src="assets/s17.jpg" alt=""><strong>Lulu</strong><small>Rabbit</small></button>
+        <button class="regular active" data-pet="0" style="--c:#E6C6FF"><img src="assets/s03.webp" alt=""><strong>Cat</strong><small>full groom AED 230</small></button>
+        <button class="regular" data-pet="1" style="--c:#FFD9B8"><img src="assets/s07.jpg" alt=""><strong>Dog</strong><small>full groom from AED 250</small></button>
+        <button class="regular" data-pet="2" style="--c:#ADFAB5"><img src="assets/s12.jpg" alt=""><strong>Bird</strong><small>full groom AED 150</small></button>
+        <button class="regular" data-pet="3" style="--c:#C9D4FF"><img src="assets/s17.jpg" alt=""><strong>Rabbit</strong><small>basic AED 150</small></button>
       </div>
     </div>
 
     <div class="groom-card-wrap reveal">
-      <div class="card-tabs" aria-hidden="true"><span class="ct lilac">Milo</span><span class="ct peach">Coco</span><span class="ct mint">Simba</span><span class="ct periwinkle">Lulu</span></div>
+      <div class="card-tabs" aria-hidden="true"><span class="ct lilac">Cat</span><span class="ct peach">Dog</span><span class="ct mint">Bird</span><span class="ct periwinkle">Rabbit</span></div>
       <article class="groom-card" id="groomCard">
-        <header><span class="gc-hole"></span><span>GROOM&amp;GO · GROOM CARD</span><span id="gcNo">NO. 0107</span></header>
+        <header><span class="gc-hole"></span><span>GROOM&amp;GO · SPA MENU</span><span id="gcNo">DUBAI · DAILY 9–9</span></header>
         <div class="gc-body">
           <figure><img id="gcImg" src="assets/s03.webp" alt="Pet on groom card"><i class="clip"></i></figure>
           <dl>
-            <div><dt>Name</dt><dd id="gcName">Milo</dd></div>
-            <div><dt>Breed</dt><dd id="gcBreed">Persian cat</dd></div>
-            <div><dt>Coat</dt><dd id="gcCoat">Long &amp; thick. Mats behind the ears</dd></div>
-            <div><dt>Cut</dt><dd id="gcCut">Comb-out &amp; bath · tidy paws</dd></div>
-            <div><dt>Notes</dt><dd id="gcNotes">Calm in the van. Loves the brush.</dd></div>
-            <div><dt>Package</dt><dd><span id="gcPack">Cat Full</span><span class="gc-every">EVERY <b id="gcEvery">6 wks</b></span></dd></div>
+            <div><dt>Pet</dt><dd id="gcName">Milo</dd></div>
+            <div><dt>Price</dt><dd id="gcBreed">Persian cat</dd></div>
+            <div><dt>Includes</dt><dd id="gcCoat">Long &amp; thick. Mats behind the ears</dd></div>
+            <div><dt>Also</dt><dd id="gcCut">Comb-out &amp; bath · tidy paws</dd></div>
+            <div><dt>Good to know</dt><dd id="gcNotes">Calm in the van. Loves the brush.</dd></div>
+            <div><dt>Price</dt><dd><span id="gcPack">Cat Full</span><span class="gc-every"><b id="gcEvery">VAT incl.</b></span></dd></div>
           </dl>
           <span class="sticker" id="gcSticker">Purrs<br>through it!</span>
         </div>
-        <footer><span>DONE LAST VISIT</span><span class="done" id="gcDone"></span></footer>
+        <footer><span>EVERY VISIT INCLUDES</span><span class="done" id="gcDone"></span></footer>
       </article>
     </div>
   </div>

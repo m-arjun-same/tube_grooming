@@ -38,12 +38,12 @@ $$('.size').forEach(btn => btn.addEventListener('click', () => {
   $$('[data-for]').forEach(el => el.textContent = p.label);
 }));
 
-/* groom card regulars (illustrative cards) */
+/* spa menu tabs — real client packages */
 const PETS = [
-  { no: 'NO. 0107', img: 'assets/s03.webp', name: 'Milo', breed: 'Persian cat', coat: 'Long & thick. Mats behind the ears', cut: 'Comb-out & bath · tidy paws', notes: 'Calm in the van. Loves the brush.', pack: 'Cat Full', every: '6 wks', sticker: 'Purrs<br>through it!', done: ['Comb-out', 'Bath', 'Nails', 'Ears', 'Perfume'] },
-  { no: 'NO. 0214', img: 'assets/s07.jpg', name: 'Coco', breed: 'Yorkie', coat: 'Silky. Tangles on the legs', cut: 'Puppy cut · round face', notes: 'Wiggly for nails. Cheese helps.', pack: 'Small Full', every: '5 wks', sticker: 'Cheese<br>works!', done: ['Two washes', 'Blow-out', 'Cut', 'Nails', 'Ears'] },
-  { no: 'NO. 0331', img: 'assets/s12.jpg', name: 'Simba', breed: 'Golden', coat: 'Double. Blows it twice a year', cut: 'Deshed only · tidy feet', notes: 'Great in the tub. Hates ear wipes.', pack: 'Large Basic', every: '8 wks', sticker: 'Fills a<br>bin bag!', done: ['Two washes', 'Deshed', 'Blow-out', 'Nails', 'Pads'] },
-  { no: 'NO. 0402', img: 'assets/s17.jpg', name: 'Lulu', breed: 'Rabbit', coat: 'Soft & dense. Sheds in spring', cut: 'Gentle brush-out · no bath stress', notes: 'Quiet hands only. Loves parsley.', pack: 'Rabbit Basic', every: '6 wks', sticker: 'So<br>calm!', done: ['Dry shampoo', 'Brush', 'Nails', 'Ears', 'Perfume'] }
+  { no: 'CAT', img: 'assets/s03.webp', name: 'Cat', breed: 'Full groom', coat: 'Wash, blowdry, haircut / shave', cut: 'Nails, ears, eyes, teeth, perfume', notes: 'Calm, dog-free van. Kittens under 6 months: shower only.', pack: 'AED 230', every: '60 min · VAT incl.', sticker: 'Purrs<br>through it!', done: ['Wash', 'Cut', 'Nails', 'Ears', 'Teeth'] },
+  { no: 'DOG', img: 'assets/s12.jpg', name: 'Dog', breed: 'Full groom', coat: 'Wash, blowdry, haircut / shave', cut: 'Nails, ears, eyes, teeth, perfume', notes: 'Small AED 250 · Medium AED 270 · Large AED 350.', pack: 'from AED 250', every: '75–95 min · VAT incl.', sticker: 'Fluffy<br>out!', done: ['Wash', 'Cut', 'Nails', 'Ears', 'Teeth'] },
+  { no: 'BIRD', img: 'assets/s16.jpg', name: 'Bird', breed: 'Full groom', coat: 'Wing & feather trim, gentle wash & dry', cut: 'Beak filing, nail clip & file', notes: 'Soft hands, quiet van, one bird at a time.', pack: 'AED 150', every: '45 min · VAT incl.', sticker: 'Gentle<br>hands!', done: ['Trim', 'Wash', 'Beak', 'Nails'] },
+  { no: 'RABBIT', img: 'assets/s17.jpg', name: 'Rabbit', breed: 'Basic groom', coat: 'Gentle wash or dry shampoo, brushing', cut: 'Ear & eye clean, nails, perfume', notes: 'Slow and calm — no bath stress.', pack: 'AED 150', every: '45 min · VAT incl.', sticker: 'So<br>calm!', done: ['Wash', 'Brush', 'Nails', 'Ears'] }
 ];
 function showPet(i) {
   const p = PETS[i];
