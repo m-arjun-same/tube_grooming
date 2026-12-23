@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="services.css?v=8">
+<link rel="stylesheet" href="services.css?v=9">
 </head>
 <body>
 <div class="page-wipe"><span>groom&amp;go</span></div>
@@ -51,8 +51,13 @@
 <section class="deck-sec">
   <p class="eyebrow">Groom&amp;Go · Dubai · At your door</p>
   <h1 class="deck-title">Pick a card.<br><em>Flip it.</em></h1>
-  <p class="deck-sub">Four treatments. Tap a card — the back shows exactly what's included and every price. VAT included, van at your door, daily 9 AM – 9 PM.</p>
-  <div class="deck" id="deck"></div>
+  <p class="deck-sub">Main treatments + extras. Tap a card — the back shows exactly what's included and every price. VAT included, van at your door, daily 9 AM – 9 PM.</p>
+  <div class="deck-wrap">
+    <button class="deck-arrow prev" id="deckPrev" aria-label="Previous cards">←</button>
+    <div class="deck" id="deck"></div>
+    <button class="deck-arrow next" id="deckNext" aria-label="Next cards">→</button>
+  </div>
+  <div class="deck-progress"><i id="deckBar"></i></div>
   <p class="deck-hint">← swipe · tap a card to flip →</p>
 </section>
 
@@ -104,7 +109,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="services.js?v=8"></script>
+<script src="services.js?v=9"></script>
 <script src="motion.js?v=4"></script>
 </body>
 </html>

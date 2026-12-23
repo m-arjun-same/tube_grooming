@@ -6,8 +6,19 @@ body{background:#eceae6}
 .deck-title{font-family:var(--disp);font-size:clamp(52px,8vw,96px);line-height:.95;letter-spacing:-.03em;font-weight:750;text-transform:uppercase;margin-top:16px}
 .deck-title em{font-style:normal;color:var(--org)}
 .deck-sub{max-width:620px;margin:18px auto 0;color:var(--gry);font-size:18px;line-height:1.55}
-.deck{display:flex;gap:22px;justify-content:center;align-items:stretch;margin:52px auto 0;max-width:1280px;perspective:1600px}
-.card{position:relative;flex:1 1 0;max-width:300px;height:560px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+.deck-wrap{position:relative;max-width:1320px;margin:52px auto 0}
+.deck{display:flex;gap:22px;align-items:stretch;perspective:1600px;overflow-x:auto;scroll-snap-type:x mandatory;
+ padding:14px 6vw 30px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.deck::-webkit-scrollbar{display:none}
+.deck-arrow{position:absolute;top:44%;z-index:5;width:54px;height:54px;border-radius:50%;background:var(--chr);color:#fff;
+ font-size:22px;display:grid;place-items:center;box-shadow:0 16px 34px rgba(51,51,51,.3)}
+.deck-arrow:hover{background:var(--org)}
+.deck-arrow.prev{left:6px}.deck-arrow.next{right:6px}
+.deck-progress{width:min(420px,70vw);height:5px;border-radius:99px;background:#d8d4cc;margin:2px auto 0;overflow:hidden}
+.deck-progress i{display:block;height:100%;width:12%;background:var(--org);border-radius:99px;transition:width .2s}
+.card{scroll-snap-align:center;opacity:.92}
+.card.center{opacity:1}
+.card{position:relative;flex:0 0 300px;height:560px;cursor:pointer;-webkit-tap-highlight-color:transparent;
  transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity .5s,filter .5s;transform-style:preserve-3d}
 .deck.has-flip .card:not(.flipped){opacity:1}
 .card.flipped{transform:scale(1.04);z-index:3}
@@ -82,3 +93,11 @@ body{background:#eceae6}
 .front-book{position:absolute;right:18px;bottom:18px;z-index:3;background:var(--org);color:#fff;font-weight:750;
  padding:12px 20px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
 .front-book:hover{background:#d97f38}
+
+.card:nth-child(5) .front{background:linear-gradient(165deg,#7fa3a1,#527a78 70%)}
+.card:nth-child(6) .front{background:linear-gradient(165deg,#a58bb5,#7c6390 70%)}
+.card:nth-child(7) .front{background:linear-gradient(165deg,#c2a15c,#9a7a3a 70%)}
+.card:nth-child(8) .front{background:linear-gradient(165deg,#8f8f9a,#62626e 70%)}
+.card:nth-child(9) .front{background:linear-gradient(165deg,#6f9ec4,#47749c 70%)}
+.card:nth-child(10) .front{background:linear-gradient(165deg,#d8b7c3,#b08395 70%)}
+@media(max-width:900px){.deck-arrow{display:none}.deck{padding:10px 7vw 26px}}
