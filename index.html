@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <div class="page-wipe"><span>groom&amp;go</span></div>
@@ -292,37 +292,19 @@
 <!-- SHELF -->
 
 <!-- FRIDGE -->
-<section class="fridge-sec">
-  <h2 class="h2 center reveal">Customer Testimonials</h2>
-  <p class="sub center reveal">The notes we keep coming back to — ratings, hours and the good stuff.</p>
-  <div class="fridge reveal">
-    <svg class="paw paw-lilac fridge-paw" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg>
-    <article class="note-card" style="--r:-2deg"><span class="pin blue-pin"></span>
-      <header><span class="avatar lilac-bg">M</span><div><strong>Mohamed Amine</strong><small>Google review</small></div></header>
-      <p class="bubble-msg lilac-msg"><span class="stars">★★★★★</span><br>5.0 rated on Google.</p>
-    </article>
-    <article class="note-card" style="--r:1.5deg"><span class="pin peach-pin"></span>
-      <header><span class="avatar peach-bg">A</span><div><strong>Amine</strong><small>Google review</small></div></header>
-      <p class="bubble-msg peach-msg"><span class="stars">★★★★★</span><br>Another five stars for the van.</p>
-    </article>
-    <article class="note-card" style="--r:-1deg"><span class="pin green-pin"></span>
-      <header><span class="avatar mint-bg">%</span><div><strong>First groom</strong><small>new pets</small></div></header>
-      <p class="bubble-msg mint-msg">15% off your first groom — just ask on WhatsApp.</p>
-    </article>
-    <article class="note-card" style="--r:2deg"><span class="pin yellow-pin"></span>
-      <header><span class="avatar yellow-bg">9</span><div><strong>Open daily</strong><small>9 AM – 9 PM</small></div></header>
-      <p class="bubble-msg yellow-msg">Every single day, across Dubai. Muddy ones welcome.</p>
-    </article>
-    <article class="note-card" style="--r:-1.5deg"><span class="pin lilac-pin"></span>
-      <header><span class="avatar periwinkle-bg">✓</span><div><strong>Book in a minute</strong><small>WhatsApp</small></div></header>
-      <p class="bubble-msg periwinkle-msg">One page, no OTP. Pick, tap, done — we confirm on WhatsApp.</p>
-    </article>
-    <figure class="fridge-photo" style="--r:2deg"><span class="pin blue-pin"></span>
-      <img src="assets/s04.jpg" alt="Dog enjoying a bubble bath">
-      <figcaption>First bath in the van!</figcaption>
-    </figure>
+<section class="stories">
+  <span class="stories-pill">OUR CUSTOMERS</span>
+  <h2 class="stories-h">Our success stories</h2>
+  <p class="stories-sub">Real ratings and the good stuff — from the van, across Dubai.</p>
+  <div class="stories-avatars" id="storyAvatars"></div>
+  <div class="stories-track" id="storyTrack">
+    <article class="story-card"><div class="story-top"><span>✳ Google review</span></div><header><span class="avatar lilac-bg">M</span><div><strong>Mohamed Amine</strong><small>Google review</small></div></header><p class="stars">★★★★★ <b>5.0</b></p><p class="story-text">5.0 rated on Google.</p><div class="story-tags"><span>Cat</span><span>Dog</span><span>Van at door</span></div></article>
+    <article class="story-card"><div class="story-top"><span>✳ Google review</span></div><header><span class="avatar peach-bg">A</span><div><strong>Amine</strong><small>Google review</small></div></header><p class="stars">★★★★★ <b>5.0</b></p><p class="story-text">Another five stars for the van.</p><div class="story-tags"><span>Full groom</span><span>Daily 9–9</span></div></article>
+    <article class="story-card"><div class="story-top"><span>✳ First groom</span></div><header><span class="avatar mint-bg">%</span><div><strong>First groom</strong><small>new pets</small></div></header><p class="stars">★★★★★ <b>15% off</b></p><p class="story-text">15% off your first groom — just ask on WhatsApp.</p><div class="story-tags"><span>New pets</span><span>WhatsApp</span></div></article>
+    <article class="story-card"><div class="story-top"><span>✳ Open daily</span></div><header><span class="avatar yellow-bg">9</span><div><strong>Open daily</strong><small>9 AM – 9 PM</small></div></header><p class="stars">★★★★★ <b>Every day</b></p><p class="story-text">Every single day, across Dubai. Muddy ones welcome.</p><div class="story-tags"><span>Dubai</span><span>9 AM – 9 PM</span></div></article>
+    <article class="story-card"><div class="story-top"><span>✳ Easy booking</span></div><header><span class="avatar periwinkle-bg">✓</span><div><strong>Book in a minute</strong><small>WhatsApp</small></div></header><p class="stars">★★★★★ <b>No OTP</b></p><p class="story-text">One page, no OTP. Pick, tap, done — we confirm on WhatsApp.</p><div class="story-tags"><span>One page</span><span>Price upfront</span></div></article>
   </div>
-  <div class="fridge-dots" id="fridgeDots"></div>
+  <div class="stories-arrows"><button type="button" id="storyPrev" aria-label="Previous story">←</button><button type="button" id="storyNext" aria-label="Next story">→</button></div>
 </section>
 
 <!-- VISIT -->

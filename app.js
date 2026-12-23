@@ -109,30 +109,34 @@ if(heroSec&&heroDog&&matchMedia('(hover:hover)').matches){
  heroSec.addEventListener('mouseleave',()=>heroDog.style.transform='');
 }
 
-// testimonials pins auto-switch slider
+
+// success stories slider (auto + arrows + avatars)
 (() => {
-  const fridge = document.querySelector('.fridge');
-  const cards = $$('.note-card');
-  const dotsBox = $('#fridgeDots');
-  if (!fridge || !cards.length || !dotsBox) return;
-  fridge.classList.add('auto');
+  const track = $('#storyTrack'), avBox = $('#storyAvatars');
+  const cards = $$('.story-card');
+  if (!track || !cards.length) return;
+  const labels = ['M', 'A', '%', '9', '✓'];
   let i = 0, timer = null;
-  const dots = cards.map((_, n) => {
-    const d = document.createElement('button');
-    d.type = 'button'; d.setAttribute('aria-label', 'Show note ' + (n + 1));
-    d.addEventListener('click', () => { show(n); restart(); });
-    dotsBox.appendChild(d); return d;
+  const avatars = cards.map((_, n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = labels[n] || '•';
+    b.setAttribute('aria-label', 'Show story ' + (n + 1));
+    b.addEventListener('click', () => { show(n); restart(); });
+    avBox.appendChild(b); return b;
   });
   function show(n) {
     i = (n + cards.length) % cards.length;
     cards.forEach((c, k) => c.classList.toggle('active', k === i));
-    dots.forEach((d, k) => d.classList.toggle('active', k === i));
+    avatars.forEach((a, k) => a.classList.toggle('active', k === i));
+    const card = cards[0], gap = 22;
+    track.style.transform = `translateX(${(cards.length / 2 - i - 0.5) * (card.offsetWidth + gap)}px)`;
   }
-  function restart() { clearInterval(timer); timer = setInterval(() => show(i + 1), 2800); }
+  function restart() { clearInterval(timer); timer = setInterval(() => show(i + 1), 3200); }
+  $('#storyPrev').addEventListener('click', () => { show(i - 1); restart(); });
+  $('#storyNext').addEventListener('click', () => { show(i + 1); restart(); });
   cards.forEach((c, n) => c.addEventListener('click', () => { show(n); restart(); }));
-  fridge.addEventListener('mouseenter', () => clearInterval(timer));
-  fridge.addEventListener('mouseleave', restart);
-  fridge.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
-  fridge.addEventListener('touchend', restart, { passive: true });
+  track.addEventListener('mouseenter', () => clearInterval(timer));
+  track.addEventListener('mouseleave', restart);
+  addEventListener('resize', () => show(i));
   show(0); restart();
 })();

@@ -795,3 +795,28 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
 .cal-day:disabled{opacity:.28;cursor:default}
 
 #days{display:block}
+
+/* success stories slider */
+.stories{background:#141210;color:#fff;border-radius:36px;margin:24px 18px;padding:70px 20px 56px;text-align:center;overflow:hidden}
+.stories-pill{display:inline-block;border:1px solid #3a352f;border-radius:99px;padding:7px 18px;font-size:11px;letter-spacing:.18em;color:#cfc8bd}
+.stories-h{font-size:clamp(34px,5vw,54px);margin-top:22px;letter-spacing:-.02em}
+.stories-sub{color:#b7b0a4;margin:14px auto 0;max-width:520px;line-height:1.55}
+.stories-avatars{display:flex;gap:14px;justify-content:center;margin:38px 0 8px;flex-wrap:wrap}
+.stories-avatars button{width:52px;height:52px;border-radius:50%;border:2px solid transparent;background:#2a2622;color:#fff;font:inherit;font-weight:800;cursor:pointer;opacity:.45;transition:all .35s}
+.stories-avatars button.active{opacity:1;border-color:#e8491d;transform:scale(1.18)}
+.stories-track{display:flex;gap:22px;justify-content:center;align-items:stretch;margin-top:34px;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.story-card{flex:0 0 min(430px,86vw);text-align:left;background:#1e1a17;border:1px solid #332e29;border-radius:20px;padding:26px;opacity:.32;transform:scale(.94);transition:all .55s}
+.story-card.active{opacity:1;transform:scale(1);border-color:#e8491d;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.story-top{color:#b7b0a4;font-size:13px;margin-bottom:22px}
+.story-card header{display:flex;gap:13px;align-items:center}
+.story-card header strong{display:block}
+.story-card header small{color:#b7b0a4}
+.story-card .stars{color:#FFC53D;margin-top:20px;letter-spacing:.15em}
+.story-card .stars b{color:#fff;letter-spacing:0}
+.story-text{margin-top:12px;font-size:18px;line-height:1.55;color:#f2ede4;min-height:84px}
+.story-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.story-tags span{background:#2a2622;border-radius:8px;padding:6px 12px;font-size:12.5px;color:#cfc8bd}
+.stories-arrows{display:flex;gap:12px;justify-content:center;margin-top:36px}
+.stories-arrows button{width:48px;height:48px;border-radius:14px;border:1px solid #3a352f;background:#1e1a17;color:#fff;font-size:19px;cursor:pointer;transition:all .25s}
+.stories-arrows button:hover{background:#e8491d;border-color:#e8491d}
+@media(max-width:640px){.stories{margin:16px 10px;padding:52px 14px 44px}.story-text{min-height:0}}
