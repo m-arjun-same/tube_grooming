@@ -99,3 +99,12 @@ document.querySelectorAll('.faq-item button').forEach(btn=>btn.addEventListener(
  const it=btn.parentElement,was=it.classList.contains('open');
  document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));
  if(!was)it.classList.add('open');}));
+
+// hero 3D asset tilt toward cursor
+const heroSec=document.querySelector('.hero-fluffy'),heroDog=document.querySelector('.fluffy-dog');
+if(heroSec&&heroDog&&matchMedia('(hover:hover)').matches){
+ heroSec.addEventListener('mousemove',e=>{
+  const r=heroSec.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  heroDog.style.transform=`translateY(-10px) perspective(900px) rotateY(${x*7}deg) rotateX(${-y*5}deg) scale(1.015)`;});
+ heroSec.addEventListener('mouseleave',()=>heroDog.style.transform='');
+}

@@ -704,3 +704,9 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
 .in-van .shelf-foot{border-top:1px solid rgba(255,255,255,.35);color:#e3e1ff;margin-top:44px}
 @media(max-width:900px){.in-van .shelf{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.in-van .shelf{grid-template-columns:1fr 1fr;gap:14px}.in-van .product img{height:130px}}
+
+/* 3D asset hover */
+.fluffy-dog{filter:drop-shadow(0 34px 34px rgba(120,70,20,.28));transition:transform .35s ease;transform-origin:50% 85%}
+.hero-fluffy:hover .fluffy-dog{transform:translateY(-10px) scale(1.015)}
+.fluffy-card{transition:transform .35s ease,box-shadow .35s}
+.fluffy-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 30px 60px rgba(31,27,58,.22)}
