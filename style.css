@@ -747,3 +747,21 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
 .fridge-dots{display:flex;gap:9px;justify-content:center;margin-top:30px}
 .fridge-dots button{width:11px;height:11px;border-radius:99px;border:0;background:#c9c2e8;cursor:pointer;transition:all .35s;padding:0}
 .fridge-dots button.active{width:34px;background:#5A5AE5}
+
+/* spa menu compact mobile */
+@media(max-width:640px){
+ .gc-body figure img{height:235px}
+ .sticker{top:185px;width:68px;height:68px;font-size:13px;right:4px}
+ .groom-card dl{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .groom-card dl div{flex-direction:column;gap:3px;padding:9px 0}
+ .groom-card dl div:nth-child(3),.groom-card dl div:nth-child(4),.groom-card dl div:nth-child(5){grid-column:1/-1}
+ .groom-card dt{width:auto}
+ .groom-card dd{font-size:19px}
+ .gc-every{display:block;margin:2px 0 0}
+ .groom-card footer{gap:10px;margin-top:16px}
+ .done{gap:7px}
+ .done button{padding:7px 13px;font-size:13px}
+ .gc-action{flex-direction:column;align-items:stretch;gap:12px}
+ .gc-action p{text-align:center}
+ .gc-action .btn{justify-content:center;text-align:center}
+}
