@@ -187,4 +187,37 @@
       gsap.to('.ht-face', { x: dx * 10, y: dy * 8, duration: .7, ease: 'power2.out', overwrite: 'auto' });
     });
   }
+
+  /* fluffy hero entrance + parallax */
+  if (document.querySelector('.hero-fluffy')) {
+    const ht = gsap.timeline({ defaults: { ease: E } });
+    ht.from('.hero-fluffy h1', { y: 80, opacity: 0, rotate: 1.5, duration: .95 }, .1)
+      .from('.hero-fluffy .hero-sub', { y: 34, opacity: 0, duration: .75 }, .35)
+      .from('.fluffy-book, .fluffy-stat', { y: 30, opacity: 0, scale: .92, duration: .65, stagger: .12, ease: 'back.out(1.7)' }, .5)
+      .from('.fluffy-dog', { y: 130, opacity: 0, scale: .94, duration: 1.15 }, .3)
+      .from('.fluffy-card', { x: 90, opacity: 0, rotate: 4, duration: .9 }, .65)
+      .from('.fluffy-word', { yPercent: 55, opacity: 0, duration: 1.05 }, .55)
+      .from('.fluffy-label, .fluffy-corner', { opacity: 0, y: 18, duration: .6, stagger: .1 }, .9);
+    gsap.to('.fluffy-word', { xPercent: -4, ease: 'none',
+      scrollTrigger: { trigger: '.hero-fluffy', start: 'top top', end: 'bottom top', scrub: 1 } });
+    gsap.to('.fluffy-card', { y: -46, ease: 'none',
+      scrollTrigger: { trigger: '.hero-fluffy', start: 'top top', end: 'bottom top', scrub: 1 } });
+  }
+
+  /* before/after, stories, areas, faq */
+  batch('.ba-wrap', { scale: .94, opacity: 0, duration: 1, ease: E });
+  if (document.querySelector('.stories')) {
+    gsap.from('.stories', { y: 90, opacity: 0, scale: .97, duration: 1.05, ease: E,
+      scrollTrigger: { trigger: '.stories', start: 'top 82%' } });
+    gsap.from('.stories-avatars button', { scale: 0, opacity: 0, duration: .6, ease: 'back.out(2)', stagger: .08,
+      scrollTrigger: { trigger: '.stories', start: 'top 70%' } });
+  }
+  batch('.area-chip, .faq-item', { y: 24, opacity: 0, duration: .55, ease: 'back.out(1.5)' });
+  batch('.cal-day', { scale: .7, opacity: 0, duration: .4, ease: 'back.out(1.8)' });
+
+  /* buttons press feedback */
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('mouseenter', () => gsap.to(b, { scale: 1.04, duration: .25, ease: 'power2.out' }));
+    b.addEventListener('mouseleave', () => gsap.to(b, { scale: 1, duration: .3, ease: 'power2.out' }));
+  });
 })();
