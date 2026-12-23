@@ -686,3 +686,21 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
  .final-cta{grid-template-columns:1fr}.final-cta div{padding:36px 26px}.final-cta img{min-height:260px}
  .ba{aspect-ratio:4/5}}
 @media(max-width:560px){.why-grid,.why-grid.three,.how-grid{grid-template-columns:1fr}}
+
+/* equipment inside van — card UI */
+.shelf-sec.in-van{padding:70px 0 10px}
+.in-van .sub{color:#e3e1ff}
+.in-van .shelf{margin-top:44px;gap:20px}
+.in-van .shelf::after{display:none}
+.in-van .product{background:#fff;border-radius:24px;padding:12px 12px 20px;box-shadow:0 24px 50px rgba(20,16,70,.35);transition:transform .3s}
+.in-van .product:hover{transform:translateY(-8px) rotate(-1deg)}
+.in-van .product img{height:190px;border-radius:16px}
+.in-van .price-tag{top:22px;right:20px;background:#ADFAB5;color:#14532d;font-family:inherit;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;transform:rotate(3deg)}
+.in-van .price-tag::before{display:none}
+.in-van .product h3{margin-top:16px;color:#1F1B3A}
+.in-van .product p{color:#4E4868}
+.in-van .reserve{display:inline-block;margin-top:14px;background:#5A5AE5;color:#fff;font-weight:700;padding:9px 18px;border-radius:99px}
+.in-van .reserve:hover{background:#e8491d}
+.in-van .shelf-foot{border-top:1px solid rgba(255,255,255,.35);color:#e3e1ff;margin-top:44px}
+@media(max-width:900px){.in-van .shelf{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.in-van .shelf{grid-template-columns:1fr 1fr;gap:14px}.in-van .product img{height:130px}}
