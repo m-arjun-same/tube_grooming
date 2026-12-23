@@ -64,10 +64,17 @@ function showPet(i) {
     $('#gcBook').textContent = 'Book with ' + b.dataset.t + ' →';
   }));
 }
-$$('.regular').forEach(btn => btn.addEventListener('click', () => {
-  $$('.regular').forEach(b => b.classList.toggle('active', b === btn));
-  showPet(+btn.dataset.pet);
-}));
+function pickPet(i) {
+  $$('.regular').forEach(b => b.classList.toggle('active', +b.dataset.pet === i));
+  $$('.ct').forEach(b => b.classList.toggle('active', +b.dataset.pet === i));
+  showPet(i);
+  const pets = ['cat', 'medium', 'bird', 'rabbit'];
+  $('#gcBook').href = 'booking.html?pet=' + pets[i] + '&service=3';
+  $('#gcBook').textContent = 'Book ' + PETS[i].name + ' groom →';
+  $('#gcInfo').textContent = PETS[i].name + ' ' + PETS[i].breed + ' — ' + PETS[i].pack + ', ' + PETS[i].every + '. Tap a treatment below.';
+}
+$$('.regular').forEach(btn => btn.addEventListener('click', () => pickPet(+btn.dataset.pet)));
+$$('.ct').forEach(btn => btn.addEventListener('click', () => pickPet(+btn.dataset.pet)));
 showPet(0);
 
 /* fresh grooms carousel */

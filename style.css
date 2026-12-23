@@ -130,7 +130,9 @@ section{position:relative}
 .regular.active{background:color-mix(in srgb,var(--c) 45%,white);border-color:var(--ink)}
 .groom-card-wrap{position:relative;padding-top:44px}
 .card-tabs{position:absolute;top:0;left:26px;display:flex;gap:8px}
-.ct{font-weight:700;padding:14px 24px 26px;border-radius:16px 16px 0 0;font-size:16px}
+.ct{font:inherit;font-weight:700;padding:14px 24px 26px;border-radius:16px 16px 0 0;font-size:16px;cursor:pointer;transition:transform .25s,filter .25s;filter:saturate(.55) brightness(.96)}
+.ct:hover{transform:translateY(-5px)}
+.ct.active{filter:none;transform:translateY(-7px)}
 .ct.lilac{background:var(--lilac)}.ct.peach{background:var(--peach)}.ct.mint{background:var(--mint)}.ct.periwinkle{background:var(--periwinkle)}
 .groom-card{position:relative;background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(31,27,58,.14),0 12px 0 -4px #fff,0 24px 0 -10px #F6EBDA,0 36px 0 -16px #EFE0C8;padding:26px 34px 30px;border-top:14px solid var(--lilac)}
 .groom-card header{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--mut)}
