@@ -40,6 +40,7 @@ $('#deck').innerHTML = TREATMENTS.map((t, i) => `
       <div class="card-spec"><b>${t.tag}</b>
         <span class="from">AED ${Math.min(...t.prices)}+</span><br>
         ${Math.min(...t.times)}–${Math.max(...t.times)} min · VAT included</div>
+      <a class="front-book" href="booking.html?service=${i}">Book →</a>
     </div>
     <div class="face back">
       <span class="no">0${i + 1} · TREATMENT</span>
@@ -52,7 +53,7 @@ $('#deck').innerHTML = TREATMENTS.map((t, i) => `
         ${PETS.map((p, j) => `<div><span>${p} <small>· ${t.times[j]} min</small></span><b><small>AED</small> ${t.prices[j]}</b></div>`).join('')}
       </div>
       ${t.note ? `<p class="note">${t.note}</p>` : ''}
-      <a class="book" href="booking.html">Book this groom →</a>
+      <a class="book" href="booking.html?service=${i}">Book this groom →</a>
       <p class="note">First groom 15% off · tap card to flip back</p>
     </div>
   </div>

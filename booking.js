@@ -48,6 +48,12 @@ const TYPE_LABEL = { cat: 'Cat', small: 'Small dog', medium: 'Medium dog', large
 const TAG_COLORS = ['lilac', 'peach', 'mint', 'yellow'];
 
 const state = { type: 'medium', pkg: 3, day: null, slot: null, temperament: 'Calm', payment: 'In person' };
+/* prefill from services card: booking.html?service=0..3&pet=cat|small|medium|large|bird|rabbit */
+const qs = new URLSearchParams(location.search);
+if (PACKAGES[qs.get('pet')]) state.type = qs.get('pet');
+const svcParam = parseInt(qs.get('service'), 10);
+if (svcParam >= 0 && svcParam < PACKAGES[state.type].length) state.pkg = svcParam;
+$$('#petTypes .pet-type').forEach(x => x.classList.toggle('active', x.dataset.type === state.type));
 
 /* packages */
 function renderPackages() {
@@ -68,7 +74,7 @@ function renderPackages() {
 $$('#petTypes .pet-type').forEach(b => b.addEventListener('click', () => {
   $$('#petTypes .pet-type').forEach(x => x.classList.toggle('active', x === b));
   state.type = b.dataset.type;
-  state.pkg = PACKAGES[state.type].length - 1;
+  state.pkg = Math.min(state.pkg, PACKAGES[state.type].length - 1);
   renderPackages(); updateSummary();
 }));
 

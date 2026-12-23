@@ -9,12 +9,12 @@ body{background:#eceae6}
 .deck{display:flex;gap:22px;justify-content:center;align-items:stretch;margin:52px auto 0;max-width:1280px;perspective:1600px}
 .card{position:relative;flex:1 1 0;max-width:300px;height:560px;cursor:pointer;-webkit-tap-highlight-color:transparent;
  transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity .5s,filter .5s;transform-style:preserve-3d}
-.deck.has-flip .card:not(.flipped){opacity:.45;filter:saturate(.6)}
+.deck.has-flip .card:not(.flipped){opacity:.82}
 .card.flipped{transform:scale(1.04);z-index:3}
 .card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.8,.25,1)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
- box-shadow:0 34px 70px rgba(51,51,51,.28);text-align:left}
+ box-shadow:0 24px 48px rgba(51,51,51,.22);text-align:left}
 .face.front{color:#fff}
 .card:nth-child(1) .front{background:linear-gradient(165deg,#8b98a3,#5d6b76 70%)}
 .card:nth-child(2) .front{background:linear-gradient(165deg,#b49a83,#8a6f57 70%)}
@@ -22,10 +22,11 @@ body{background:#eceae6}
 .card:nth-child(4) .front{background:linear-gradient(165deg,#e8a05c,#c96f2e 75%)}
 .ghost{position:absolute;top:6px;left:14px;font-family:var(--disp);font-size:120px;font-weight:800;line-height:1;color:rgba(255,255,255,.28)}
 .card-name{position:absolute;top:64px;left:24px;right:18px;font-family:var(--disp);font-size:44px;line-height:1.02;
- font-weight:720;letter-spacing:-.02em;text-shadow:0 4px 24px rgba(0,0,0,.18);z-index:2}
-.card-photo{position:absolute;left:0;right:0;bottom:0;width:100%;height:64%;object-fit:cover;object-position:center 30%;
- -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
-.card-spec{position:absolute;left:24px;bottom:22px;z-index:2;font-size:14px;line-height:1.55;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+ font-weight:720;letter-spacing:-.02em;z-index:2}
+.card-photo{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;object-fit:cover;object-position:center 30%;
+ border-radius:22px 22px 0 0;filter:saturate(1.06) contrast(1.04)}
+.card-spec{position:absolute;left:0;right:0;bottom:0;z-index:2;font-size:14px;line-height:1.55;padding:44px 24px 20px;
+ background:linear-gradient(to top,rgba(20,20,20,.72),rgba(20,20,20,0))}
 .card-spec b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .card-spec .from{font-family:var(--disp);font-size:30px;font-weight:750}
 .flip-hint{position:absolute;top:22px;right:20px;z-index:2;width:40px;height:40px;border-radius:50%;
@@ -77,3 +78,7 @@ body{background:#eceae6}
  .deck-sub{padding:0 24px}
 }
 @media(prefers-reduced-motion:reduce){.card-inner,.card{transition:none}}
+
+.front-book{position:absolute;right:18px;bottom:18px;z-index:3;background:var(--org);color:#fff;font-weight:750;
+ padding:12px 20px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+.front-book:hover{background:#d97f38}
