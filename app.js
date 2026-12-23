@@ -108,3 +108,31 @@ if(heroSec&&heroDog&&matchMedia('(hover:hover)').matches){
   heroDog.style.transform=`translateY(-10px) perspective(900px) rotateY(${x*7}deg) rotateX(${-y*5}deg) scale(1.015)`;});
  heroSec.addEventListener('mouseleave',()=>heroDog.style.transform='');
 }
+
+// testimonials pins auto-switch slider
+(() => {
+  const fridge = document.querySelector('.fridge');
+  const cards = $$('.note-card');
+  const dotsBox = $('#fridgeDots');
+  if (!fridge || !cards.length || !dotsBox) return;
+  fridge.classList.add('auto');
+  let i = 0, timer = null;
+  const dots = cards.map((_, n) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.setAttribute('aria-label', 'Show note ' + (n + 1));
+    d.addEventListener('click', () => { show(n); restart(); });
+    dotsBox.appendChild(d); return d;
+  });
+  function show(n) {
+    i = (n + cards.length) % cards.length;
+    cards.forEach((c, k) => c.classList.toggle('active', k === i));
+    dots.forEach((d, k) => d.classList.toggle('active', k === i));
+  }
+  function restart() { clearInterval(timer); timer = setInterval(() => show(i + 1), 2800); }
+  cards.forEach((c, n) => c.addEventListener('click', () => { show(n); restart(); }));
+  fridge.addEventListener('mouseenter', () => clearInterval(timer));
+  fridge.addEventListener('mouseleave', restart);
+  fridge.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
+  fridge.addEventListener('touchend', restart, { passive: true });
+  show(0); restart();
+})();

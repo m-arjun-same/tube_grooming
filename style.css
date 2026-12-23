@@ -737,3 +737,13 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
  .card-tabs{left:10px}
  .ct{padding:10px 14px 22px;font-size:14px}
 }
+
+/* testimonials auto slider */
+.note-card{transition:transform .55s cubic-bezier(.34,1.4,.64,1),box-shadow .55s,opacity .55s;cursor:pointer}
+.fridge.auto .note-card{opacity:.55}
+.fridge.auto .note-card.active{opacity:1;transform:rotate(0deg) translateY(-14px) scale(1.06);box-shadow:0 30px 60px rgba(31,27,58,.28);z-index:3}
+.fridge.auto .note-card.active .pin{transform:translateX(-50%) scale(1.35)}
+.note-card .pin{transition:transform .4s}
+.fridge-dots{display:flex;gap:9px;justify-content:center;margin-top:30px}
+.fridge-dots button{width:11px;height:11px;border-radius:99px;border:0;background:#c9c2e8;cursor:pointer;transition:all .35s;padding:0}
+.fridge-dots button.active{width:34px;background:#5A5AE5}
