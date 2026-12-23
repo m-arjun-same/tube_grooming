@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a groom · Groom&amp;Go Dubai</title>
+<meta name="description" content="Book Groom&Go mobile pet grooming in Dubai in one easy page. No account, no OTP. Price upfront, van at your door, daily 9 AM – 9 PM.">
+<meta property="og:title" content="Book a groom · Groom&Go Dubai">
+<meta property="og:description" content="One page. Pick your pet, package and time — we confirm on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://m-arjun-same.github.io/tube_grooming/assets/s08.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://m-arjun-same.github.io/tube_grooming/assets/s08.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%233B3BBF' d='M6 30h52l-5 14a8 8 0 0 1-8 5H19a8 8 0 0 1-8-5z'/%3E%3Ccircle cx='24' cy='18' r='6' fill='none' stroke='%233B3BBF' stroke-width='4'/%3E%3Ccircle cx='38' cy='12' r='4' fill='none' stroke='%233B3BBF' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Groom and Go home">
+    <svg class="tub-ico" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M4 32h56l-5.4 13.4A9 9 0 0 1 46.2 51H17.8a9 9 0 0 1-8.4-5.6z"/><path fill="currentColor" d="M14 51l-3 8h6l2-8zm36 0l3 8h-6l-2-8z"/><circle cx="23" cy="19" r="6.5" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="38" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="47" cy="22" r="3" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+    <span>Groom&amp;Go</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#prices">Grooming</a>
+    <a href="index.html#van">The van</a>
+    <a href="index.html#fresh">Fresh grooms</a>
+    <a href="index.html#visit">Visit</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-phone" href="tel:+971552450910">+971 55 245 0910</a>
+    <a class="btn btn-blue" href="booking.html"><i class="dot"></i>Book a groom<span aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <a href="index.html#prices">Grooming &amp; prices</a>
+  <a href="index.html#van">The van</a>
+  <a href="index.html#fresh">Fresh grooms</a>
+  <a href="index.html#visit">Visit</a>
+  <a href="booking.html">Book a groom →</a>
+</div>
+
+<main>
+<section class="book-hero">
+  <span class="bubble" style="--x:80%;--y:30%;--s:46px"></span>
+  <span class="bubble" style="--x:4%;--y:56%;--s:30px"></span>
+  <span class="bubble" style="--x:94%;--y:66%;--s:20px"></span>
+  <p class="hand book-hand">no 6 steps, promise!</p>
+  <h1 class="book-title">Book in <span class="blue-word">a minute.</span></h1>
+  <p class="hero-sub">Everything we need, on one page. Pick, tap, done —<br>we confirm your slot on WhatsApp.</p>
+  <div class="book-chips">
+    <span class="chip">✓ No account</span>
+    <span class="chip">✓ No OTP</span>
+    <span class="chip">✓ Price upfront, VAT included</span>
+    <span class="chip">✓ Daily 9 AM – 9 PM</span>
+  </div>
+</section>
+
+<div class="book-layout">
+  <form class="book-form" id="bookForm" novalidate>
+
+    <section class="step" id="step-pet">
+      <header><span class="step-no lilac-bg">1</span><div><h2>Your pet</h2><p>Who are we grooming?</p></div></header>
+      <div class="pet-types" id="petTypes" role="radiogroup" aria-label="Pet type">
+        <button type="button" class="pet-type" data-type="cat"><img src="assets/s00.jpg" alt=""><strong>Cat</strong></button>
+        <button type="button" class="pet-type" data-type="small"><img src="assets/s06.jpg" alt=""><strong>Small dog</strong></button>
+        <button type="button" class="pet-type active" data-type="medium"><img src="assets/s08.jpg" alt=""><strong>Medium dog</strong></button>
+        <button type="button" class="pet-type" data-type="large"><img src="assets/s12.jpg" alt=""><strong>Large dog</strong></button>
+        <button type="button" class="pet-type" data-type="bird"><img src="assets/s16.jpg" alt=""><strong>Bird</strong></button>
+        <button type="button" class="pet-type" data-type="rabbit"><img src="assets/s17.jpg" alt=""><strong>Rabbit</strong></button>
+      </div>
+      <div class="fields">
+        <label>Pet's name *<input id="petName" type="text" placeholder="e.g. Milo" autocomplete="off"></label>
+        <label>Breed<input id="petBreed" type="text" placeholder="e.g. Persian, Golden, mixed" autocomplete="off"></label>
+        <label>Age<input id="petAge" type="text" placeholder="e.g. 2 years / 8 months" autocomplete="off"></label>
+        <label>Weight (optional)<input id="petWeight" type="text" placeholder="e.g. 6 kg" autocomplete="off"></label>
+      </div>
+      <p class="field-label">How is your pet with grooming?</p>
+      <div class="pick-chips" id="temperament">
+        <button type="button" class="pick active">Calm</button>
+        <button type="button" class="pick">Nervous</button>
+        <button type="button" class="pick">First groom</button>
+        <button type="button" class="pick">Senior</button>
+        <button type="button" class="pick">Matted coat</button>
+      </div>
+      <label class="full-label">Anything we should know? <small>coat, skin, health, cut you want</small>
+        <textarea id="petNotes" rows="2" placeholder="e.g. Mats behind ears, keep the tail fluffy, sensitive skin"></textarea>
+      </label>
+    </section>
+
+    <section class="step" id="step-package">
+      <header><span class="step-no peach-bg">2</span><div><h2>Pick a package</h2><p>Real prices for your pet, VAT included.</p></div></header>
+      <div class="packages" id="packages" role="radiogroup" aria-label="Package"></div>
+      <label class="offer-toggle">
+        <input type="checkbox" id="firstGroom">
+        <span class="toggle-ui"></span>
+        <span><strong>First groom with us?</strong><small>Take 15% off this booking</small></span>
+        <b class="offer-badge">−15%</b>
+      </label>
+    </section>
+
+    <section class="step" id="step-time">
+      <header><span class="step-no mint-bg">3</span><div><h2>Day &amp; time</h2><p>Van hours: every day, 9 AM – 9 PM.</p></div></header>
+      <p class="field-label">Pick a day</p>
+      <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+      <p class="field-label">Pick a time</p>
+      <div class="slots" id="slots" role="radiogroup" aria-label="Time"></div>
+      <p class="step-note">We confirm the exact arrival time on WhatsApp — traffic in Dubai being traffic.</p>
+    </section>
+
+    <section class="step" id="step-details">
+      <header><span class="step-no yellow-bg">4</span><div><h2>Where do we park?</h2><p>So the van finds you first try.</p></div></header>
+      <div class="fields">
+        <label>Your name *<input id="ownerName" type="text" placeholder="Your full name" autocomplete="name"></label>
+        <label>WhatsApp number *<input id="ownerPhone" type="tel" placeholder="+971 5x xxx xxxx" autocomplete="tel"></label>
+        <label>Area in Dubai *
+          <select id="area">
+            <option value="">Choose your area</option>
+            <option>Al Quoz</option><option>Al Barsha</option><option>Arabian Ranches</option>
+            <option>Business Bay</option><option>Deira</option><option>Downtown Dubai</option>
+            <option>Dubai Marina</option><option>Dubai Silicon Oasis</option><option>Emirates Hills</option>
+            <option>International City</option><option>Jebel Ali</option><option>JLT</option>
+            <option>Jumeirah</option><option>JVC / JVT</option><option>Mirdif</option>
+            <option>Motor City</option><option>Palm Jumeirah</option><option>Sports City</option>
+            <option>The Springs / Meadows</option><option>Umm Suqeim</option><option>Warqa</option>
+            <option>Other area in Dubai</option>
+          </select>
+        </label>
+        <label>Building / villa / street *<input id="address" type="text" placeholder="Building name, villa no., street" autocomplete="street-address"></label>
+      </div>
+      <label class="full-label">Parking &amp; access notes <small>gate code, parking spot, floor — anything that helps</small>
+        <textarea id="accessNotes" rows="2" placeholder="e.g. Visitor parking by Tower B, gate code 1234"></textarea>
+      </label>
+      <p class="field-label">How would you like to pay?</p>
+      <div class="pick-chips" id="payment">
+        <button type="button" class="pick active">In person</button>
+        <button type="button" class="pick">Online</button>
+      </div>
+    </section>
+  </form>
+
+  <aside class="summary-wrap">
+    <article class="summary" id="summary">
+      <header><span class="gc-hole"></span><span>GROOM&amp;GO · BOOKING</span><span class="hand summary-hand">almost done!</span></header>
+      <dl>
+        <div><dt>Pet</dt><dd id="sumPet">Medium dog</dd></div>
+        <div><dt>Package</dt><dd id="sumPackage">Full groom</dd></div>
+        <div><dt>When</dt><dd id="sumWhen">Pick a day &amp; time</dd></div>
+        <div><dt>Where</dt><dd id="sumWhere">Your doorstep, Dubai</dd></div>
+        <div><dt>Time needed</dt><dd id="sumDuration">75 min</dd></div>
+      </dl>
+      <div class="sum-prices">
+        <p><span>Package price (VAT incl.)</span><b id="sumBase">AED 270</b></p>
+        <p class="sum-discount" id="sumDiscountRow" hidden><span>First groom −15%</span><b id="sumDiscount">−AED 41</b></p>
+        <p class="sum-total"><span>To pay</span><b id="sumTotal">AED 270</b></p>
+      </div>
+      <p class="sum-error" id="sumError" hidden></p>
+      <button class="btn btn-blue btn-lg sum-cta" id="confirmBtn" type="button"><i class="dot"></i>Confirm on WhatsApp<span aria-hidden="true">→</span></button>
+      <p class="sum-note">Opens WhatsApp with everything filled in — just press send. We reply to confirm your slot.</p>
+      <div class="sum-alt">
+        <button type="button" id="copyBtn">Copy booking details</button>
+        <a id="emailBtn" href="mailto:Info@groomandgo.ae">Send by email instead</a>
+      </div>
+      <p class="sum-done" id="sumDone" hidden>✓ WhatsApp opened with your booking filled in. Press send there and we'll confirm your slot.</p>
+    </article>
+    <p class="summary-help">Prefer to talk? <a href="tel:+971552450910">Call +971 55 245 0910</a></p>
+  </aside>
+</div>
+
+<div class="mobile-bar" id="mobileBar">
+  <div><small id="barPackage">Full groom</small><strong id="barTotal">AED 270</strong></div>
+  <button class="btn btn-blue" id="barBtn" type="button">Confirm →</button>
+</div>
+</main>
+
+<footer class="footer book-footer">
+  <div class="footer-grid">
+    <div>
+      <h2 class="h2 white">See you<br>at your door</h2>
+      <p class="sub light left">Grooming every day, 9 AM – 9 PM.<br>Muddy pets always welcome.</p>
+    </div>
+    <nav class="footer-col"><h3>Visit</h3><p>Across Dubai</p><p>Van near Al Quoz</p><a href="mailto:Info@groomandgo.ae">Info@groomandgo.ae</a></nav>
+    <nav class="footer-col"><h3>Hours</h3><p>Grooming · Daily, 9 – 9</p><p>Cats · Daily</p><p>Birds &amp; rabbits · Daily</p></nav>
+    <nav class="footer-col"><h3>Groom&amp;Go</h3><a href="index.html#prices">Grooming &amp; prices</a><a href="index.html#van">The van</a><a href="index.html#fresh">Fresh grooms</a></nav>
+  </div>
+  <div class="footer-bar"><span>© <span id="year">2026</span> Groom&amp;Go · Mobile pet grooming, Dubai</span><span>English · العربية</span></div>
+</footer>
+
+<script src="booking.js?v=2"></script>
+</body>
+</html>
