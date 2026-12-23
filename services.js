@@ -1,4 +1,4 @@
-// Groom&Go services — poster stage. All 18 services, real prices (AED, VAT incl.)
+// Groom&Go services — cinematic treatment cards. Real prices (AED, VAT incl.)
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,125 +10,85 @@ burger.addEventListener('click', () => {
 });
 $$('#menu a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 
-// [name, price, minutes, includes, photo, toolIndex]
-const SERVICES = {
-  cat: ['Cat', [
-    ['Shower & blowdry', 150, 60, 'Wash, blowdry, brushing, perfume', 'assets/s00.jpg', 0],
-    ['Haircut / shave', 150, 60, 'Cut or shave, brushing, perfume', 'assets/s03.webp', 1],
-    ['Basic groom', 180, 45, 'Wash & blowdry, nail clip & file, ear & eye clean, brushing, perfume', 'assets/s02.jpg', 2],
-    ['Full groom', 230, 60, 'Basic + haircut, teeth brushing, anal glands expressing', 'assets/s00.jpg', 3]
-  ]],
-  small: ['Small dog', [
-    ['Shower & blowdry', 150, 60, 'Wash, blowdry, brushing, perfume', 'assets/s04.jpg', 0],
-    ['Haircut / shave', 150, 60, 'Cut or shave, brushing, perfume', 'assets/s05.jpg', 1],
-    ['Basic groom', 185, 60, 'Wash & blowdry, nail clip & file, ear & eye clean, brushing, perfume', 'assets/s06.jpg', 2],
-    ['Full groom', 250, 75, 'Basic + haircut, teeth brushing, anal glands expressing', 'assets/s07.jpg', 3]
-  ]],
-  medium: ['Medium dog', [
-    ['Shower & blowdry', 170, 60, 'Wash, blowdry, brushing, perfume', 'assets/s08.jpg', 0],
-    ['Haircut / shave', 170, 60, 'Cut or shave, brushing, perfume', 'assets/s09.webp', 1],
-    ['Basic groom', 215, 75, 'Wash & blowdry, nail clip & file, ear & eye clean, brushing, perfume', 'assets/s10.jpg', 2],
-    ['Full groom', 270, 75, 'Basic + haircut, teeth brushing, anal glands expressing', 'assets/services-hero.webp', 3]
-  ]],
-  large: ['Large dog', [
-    ['Shower & blowdry', 190, 75, 'Wash, blowdry, brushing, perfume', 'assets/s12.jpg', 0],
-    ['Haircut / shave', 190, 75, 'Cut or shave, brushing, perfume', 'assets/s14.jpg', 1],
-    ['Basic groom', 249, 90, 'Wash & blowdry, nail clip & file, ear & eye clean, brushing, perfume', 'assets/s14.jpg', 2],
-    ['Full groom', 350, 95, 'Basic + haircut, teeth brushing, anal glands expressing', 'assets/services-hero.webp', 3]
-  ]],
-  bird: ['Bird', [
-    ['Bird full groom', 150, 45, 'Wing & feather trim, gentle wash & dry, beak filing, nail clip & file', 'assets/s16.jpg', 3]
-  ]],
-  rabbit: ['Rabbit', [
-    ['Rabbit basic', 150, 45, 'Gentle wash or dry shampoo, brushing, ear & eye clean, nails, perfume', 'assets/s17.jpg', 2]
-  ]]
-};
+// prices: [cat, small, medium, large] · times same order
+const TREATMENTS = [
+  { name: 'Shower & blowdry', tag: 'The everyday reset', photo: 'assets/s08.jpg',
+    includes: ['Warm wash, shampoo for the coat', 'Blowdry & brush-out', 'Perfume finish'],
+    prices: [150, 150, 170, 190], times: [60, 60, 60, 75] },
+  { name: 'Haircut / shave', tag: 'Keeps the cut fresh', photo: 'assets/s09.webp',
+    includes: ['Cut or shave to your notes', 'Brushing', 'Perfume finish'],
+    prices: [150, 150, 170, 190], times: [60, 60, 60, 75] },
+  { name: 'Basic groom', tag: 'Everything but the cut', photo: 'assets/s10.jpg',
+    includes: ['Wash & blowdry', 'Nail clip & file', 'Ear & eye clean', 'Brushing & perfume'],
+    prices: [180, 185, 215, 249], times: [45, 60, 75, 90],
+    note: 'Not for kittens under 6 months.' },
+  { name: 'Full groom', tag: 'The whole spa day', photo: 'assets/services-hero.webp',
+    includes: ['Everything in Basic groom', 'Haircut / shave', 'Teeth brushing', 'Anal glands expressing'],
+    prices: [230, 250, 270, 350], times: [60, 75, 75, 95],
+    note: 'Not for kittens under 6 months.' }
+];
+const PETS = ['Cat', 'Small dog', 'Medium dog', 'Large dog'];
 
-let pet = 'medium', idx = 3;
+$('#deck').innerHTML = TREATMENTS.map((t, i) => `
+<article class="card" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="${t.name} card, tap to flip for prices">
+  <div class="card-inner">
+    <div class="face front">
+      <span class="ghost">0${i + 1}</span>
+      <span class="flip-hint" aria-hidden="true">↻</span>
+      <h2 class="card-name">${t.name.replace(' & ', '<br>&amp; ').replace(' / ', '<br>/ ')}</h2>
+      <img class="card-photo" src="${t.photo}" alt="${t.name}" loading="${i ? 'lazy' : 'eager'}">
+      <div class="card-spec"><b>${t.tag}</b>
+        <span class="from">AED ${Math.min(...t.prices)}+</span><br>
+        ${Math.min(...t.times)}–${Math.max(...t.times)} min · VAT included</div>
+    </div>
+    <div class="face back">
+      <span class="no">0${i + 1} · TREATMENT</span>
+      <h3>${t.name}</h3>
+      <p class="tag">${t.tag} — in our van at your door.</p>
+      <h4>What's included</h4>
+      <ul>${t.includes.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h4>Prices</h4>
+      <div class="price-rows">
+        ${PETS.map((p, j) => `<div><span>${p} <small>· ${t.times[j]} min</small></span><b><small>AED</small> ${t.prices[j]}</b></div>`).join('')}
+      </div>
+      ${t.note ? `<p class="note">${t.note}</p>` : ''}
+      <a class="book" href="booking.html">Book this groom →</a>
+      <p class="note">First groom 15% off · tap card to flip back</p>
+    </div>
+  </div>
+</article>`).join('');
 
-function titleHTML(name) {
-  const parts = name.split(' ');
-  const last = parts.pop();
-  return (parts.length ? parts.join(' ') + ' ' : '') + '<em>' + last + '</em>';
+const deck = $('#deck');
+function flip(card) {
+  const was = card.classList.contains('flipped');
+  $$('.card').forEach(c => { c.classList.remove('flipped'); c.setAttribute('aria-pressed', 'false'); });
+  if (!was) { card.classList.add('flipped'); card.setAttribute('aria-pressed', 'true'); }
+  deck.classList.toggle('has-flip', !was);
+  if (window.gsap && !reduced && !was)
+    gsap.fromTo(card, { y: 0 }, { y: -14, duration: .45, yoyo: true, repeat: 1, ease: 'power2.out', clearProps: 'y' });
 }
-
-function show(animate = true) {
-  const [label, list] = SERVICES[pet];
-  idx = Math.min(idx, list.length - 1);
-  const s = list[idx];
-  $('#svcName').innerHTML = titleHTML(s[0]);
-  $('#svcInc').textContent = label + ' — ' + s[3] + '.';
-  $('#svcTime').textContent = s[2] + ' min';
-  const img = $('#posterPet');
-  if (!img.src.endsWith(s[4])) img.src = s[4];
-  img.alt = label + ' ' + s[0];
-  // tools
-  const avail = new Set(list.map(x => x[5]));
-  $$('.tool').forEach(t => {
-    const ti = +t.dataset.tool;
-    t.disabled = !avail.has(ti);
-    t.classList.toggle('active', ti === s[5]);
+$$('.card').forEach(card => {
+  card.addEventListener('click', e => { if (!e.target.closest('a')) flip(card); });
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(card); }
   });
-  // price count
-  const priceEl = $('#svcPrice'), from = parseInt(priceEl.textContent) || 0;
-  if (window.gsap && animate && !reduced && from !== s[1]) {
-    const o = { v: from };
-    gsap.to(o, { v: s[1], duration: .6, ease: 'power2.out', onUpdate: () => priceEl.textContent = Math.round(o.v) });
-    gsap.fromTo('.poster-center h1, .svc-inc', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .55, ease: 'power3.out', stagger: .07 });
-    gsap.fromTo(img, { scale: 1.06, opacity: .55 }, { scale: 1, opacity: 1, duration: .8, ease: 'power3.out' });
-  } else priceEl.textContent = s[1];
-  renderMenu();
-}
-
-function renderMenu() {
-  const [label, list] = SERVICES[pet];
-  $('#menuTitle').innerHTML = titleHTML(label + ' menu');
-  $('#menuList').innerHTML = list.map((s, i) => `
-    <button class="menu-row${i === idx ? ' active' : ''}" data-i="${i}">
-      <span class="no">0${i + 1}</span><span class="nm">${s[0]}</span>
-      <span class="dots"></span><span class="tm">${s[2]} min</span>
-      <span class="pr"><small>AED</small> ${s[1]}</span>
-    </button>`).join('');
-  $$('.menu-row').forEach(r => r.addEventListener('click', () => {
-    idx = +r.dataset.i; show();
-    $('#poster').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-  }));
-}
-
-$$('.tool').forEach(t => t.addEventListener('click', () => {
-  const list = SERVICES[pet][1];
-  const i = list.findIndex(s => s[5] === +t.dataset.tool);
-  if (i >= 0) { idx = i; show(); }
-}));
-$$('.paw-btn').forEach(b => b.addEventListener('click', () => {
-  pet = b.dataset.pet;
-  $$('.paw-btn').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b); });
-  show();
-}));
-
-/* swipe / keys switch service */
-let tx = null;
-const poster = $('#poster');
-poster.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
-poster.addEventListener('touchend', e => {
-  if (tx === null) return;
-  const dx = e.changedTouches[0].clientX - tx; tx = null;
-  const n = SERVICES[pet][1].length;
-  if (Math.abs(dx) > 55 && n > 1) { idx = (idx + (dx < 0 ? 1 : -1) + n) % n; show(); }
-}, { passive: true });
-addEventListener('keydown', e => {
-  const n = SERVICES[pet][1].length;
-  if (n < 2) return;
-  if (e.key === 'ArrowRight') { idx = (idx + 1) % n; show(); }
-  if (e.key === 'ArrowLeft') { idx = (idx - 1 + n) % n; show(); }
+  // desktop tilt
+  if (matchMedia('(hover:hover)').matches && !reduced) {
+    card.addEventListener('mousemove', e => {
+      if (card.classList.contains('flipped')) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 9}deg) translateY(-8px)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  }
 });
 
 /* entrance */
 if (window.gsap && !reduced) {
-  gsap.from('.poster-center > *', { y: 44, opacity: 0, duration: .9, ease: 'power3.out', stagger: .09, delay: .15 });
-  gsap.from('.tool', { opacity: 0, scale: .6, duration: .8, ease: 'back.out(1.7)', stagger: .1, delay: .45, clearProps: 'scale' });
-  gsap.from('.poster-pet', { y: 90, opacity: 0, duration: 1.1, ease: 'power3.out', delay: .3 });
-  gsap.from('.paw-row', { y: 40, opacity: 0, duration: .8, ease: 'power3.out', delay: .7 });
+  gsap.from('.deck-title, .deck-sub', { y: 50, opacity: 0, duration: .9, ease: 'power3.out', stagger: .12 });
+  gsap.from('.card', { y: 130, opacity: 0, rotate: i => (i - 1.5) * 3, duration: 1.05,
+    ease: 'power3.out', stagger: .13, delay: .25, clearProps: 'transform' });
 }
 
 /* FAQ accordion */
@@ -142,5 +102,4 @@ $$('.faq-item').forEach(item => {
   });
 });
 
-show(false);
 $('#year').textContent = new Date().getFullYear();

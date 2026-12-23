@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="services.css?v=4">
+<link rel="stylesheet" href="services.css?v=6">
 </head>
 <body>
 <div class="page-wipe"><span>groom&amp;go</span></div>
@@ -48,34 +48,13 @@
 </div>
 
 <main>
-<section class="poster" id="poster">
-  <div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <img class="poster-pet" id="posterPet" src="assets/services-hero.webp" alt="Pet being groomed">
-  <button class="tool tool-brush" data-tool="0" aria-label="Shower and blowdry"><svg viewBox="0 0 64 64"><rect x="24" y="6" width="16" height="30" rx="7"/><path d="M27 36v10M32 36v12M37 36v10M27 50v6M32 52v6M37 50v6"/></svg><small>Shower</small></button>
-  <button class="tool tool-scissors" data-tool="1" aria-label="Haircut or shave"><svg viewBox="0 0 64 64"><circle cx="18" cy="48" r="8"/><circle cx="18" cy="18" r="8"/><path d="M24 43L54 14M24 23l30 27"/></svg><small>Haircut</small></button>
-  <button class="tool tool-comb" data-tool="2" aria-label="Basic groom"><svg viewBox="0 0 64 64"><path d="M10 14h44"/><path d="M14 14v30M22 14v36M30 14v30M38 14v36M46 14v30M54 14v24"/></svg><small>Basic</small></button>
-  <button class="tool tool-full active" data-tool="3" aria-label="Full groom"><svg viewBox="0 0 64 64"><rect x="22" y="18" width="20" height="34" rx="6"/><path d="M26 18V9M32 18V7M38 18V9M28 38h8"/></svg><small>Full</small></button>
-  <div class="poster-center">
-    <p class="eyebrow">Groom&amp;Go · Dubai · At your door</p>
-    <div class="poster-paw"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg></div>
-    <h1 id="svcName">Full <em>groom</em></h1>
-    <p class="svc-inc" id="svcInc"></p>
-    <div class="svc-price"><b><small>AED</small> <span id="svcPrice">270</span></b><span id="svcTime">75 min</span></div>
-    <a class="btn btn-org btn-lg" href="booking.html"><i class="dot"></i>Book this groom<span aria-hidden="true">→</span></a>
-  </div>
-  <span class="poster-meta meta-l">VAT included</span>
-  <span class="poster-meta meta-r">Swipe · Tap a tool</span>
-  <div class="paw-row" role="tablist" aria-label="Choose pet type">
-    <button class="paw-btn" data-pet="cat" role="tab" aria-selected="false"><i><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg></i><small>Cat</small></button><button class="paw-btn" data-pet="small" role="tab" aria-selected="false"><i><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg></i><small>Small</small></button><button class="paw-btn active" data-pet="medium" role="tab" aria-selected="true"><i><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg></i><small>Medium</small></button><button class="paw-btn" data-pet="large" role="tab" aria-selected="false"><i><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg></i><small>Large</small></button><button class="paw-btn" data-pet="bird" role="tab" aria-selected="false"><i><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg></i><small>Bird</small></button><button class="paw-btn" data-pet="rabbit" role="tab" aria-selected="false"><i><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="18" cy="44" rx="10" ry="14" transform="rotate(-18 18 44)"/><ellipse cx="38" cy="30" rx="10" ry="15" transform="rotate(-6 38 30)"/><ellipse cx="61" cy="30" rx="10" ry="15" transform="rotate(6 61 30)"/><ellipse cx="82" cy="45" rx="10" ry="14" transform="rotate(18 82 45)"/></svg></i><small>Rabbit</small></button>
-  </div>
+<section class="deck-sec">
+  <p class="eyebrow">Groom&amp;Go · Dubai · At your door</p>
+  <h1 class="deck-title">Pick a card.<br><em>Flip it.</em></h1>
+  <p class="deck-sub">Four treatments. Tap a card — the back shows exactly what's included and every price. VAT included, van at your door, daily 9 AM – 9 PM.</p>
+  <div class="deck" id="deck"></div>
+  <p class="deck-hint">← swipe · tap a card to flip →</p>
 </section>
-
-<section class="menu-sec"><div class="inner">
-  <h2 id="menuTitle">Medium dog <em>menu</em></h2>
-  <p class="menu-sub">Every groom, priced. Van at your door, daily 9 AM – 9 PM. First groom 15% off.</p>
-  <div id="menuList"></div>
-  <p class="menu-note">Basic &amp; Full grooms are not for kittens under 6 months. Plus 15 add-ons available when you book — ask us on WhatsApp. All prices include VAT.</p>
-</div></section>
 
 <section class="faq-sec"><div class="inner">
   <h2>Good <em>questions</em></h2>
@@ -83,13 +62,13 @@
   <div class="faq-item"><button type="button" class="faq-q">Where does the grooming happen?<span>+</span></button>
     <div class="faq-a"><p>Inside our fully equipped van, parked at your doorstep anywhere in Dubai. Tub, dryer, table and products are all on board — you just open the door.</p></div></div>
   <div class="faq-item"><button type="button" class="faq-q">How long does a groom take?<span>+</span></button>
-    <div class="faq-a"><p>45 to 95 minutes depending on pet and package. Every service above shows its time, and we confirm the exact arrival on WhatsApp.</p></div></div>
+    <div class="faq-a"><p>45 to 95 minutes depending on pet and package. Every card shows its times on the back, and we confirm the exact arrival on WhatsApp.</p></div></div>
   <div class="faq-item"><button type="button" class="faq-q">Is the price final?<span>+</span></button>
     <div class="faq-a"><p>Yes — prices include VAT and the van coming to you. First groom with us is 15% off. Pay in person or online.</p></div></div>
   <div class="faq-item"><button type="button" class="faq-q">My kitten is under 6 months. Can you groom her?<span>+</span></button>
     <div class="faq-a"><p>Gently, yes — Shower &amp; blowdry and Haircut are fine. Basic and Full grooms wait until kittens are over 6 months.</p></div></div>
-  <div class="faq-item"><button type="button" class="faq-q">How do I book?<span>+</span></button>
-    <div class="faq-a"><p>One easy page, no account and no OTP: <a href="booking.html">book here</a> and we confirm your slot on WhatsApp. Daily 9 AM – 9 PM.</p></div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Birds and rabbits?<span>+</span></button>
+    <div class="faq-a"><p>Bird full groom AED 150 (45 min) — wing &amp; feather trim, gentle wash &amp; dry, beak filing, nails. Rabbit basic AED 150 (45 min) — gentle wash or dry shampoo, brushing, ear &amp; eye clean, nails, perfume. Plus 15 add-ons when you book.</p></div></div>
   <div class="svc-cta2">
     <h3>Muddy in.<br><em>Fluffy out.</em></h3>
     <a class="btn btn-org btn-lg" href="booking.html"><i class="dot"></i>Book a groom<span aria-hidden="true">→</span></a>
@@ -125,7 +104,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="services.js?v=4"></script>
+<script src="services.js?v=6"></script>
 <script src="motion.js?v=4"></script>
 </body>
 </html>
