@@ -710,3 +710,13 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
 .hero-fluffy:hover .fluffy-dog{transform:translateY(-10px) scale(1.015)}
 .fluffy-card{transition:transform .35s ease,box-shadow .35s}
 .fluffy-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 30px 60px rgba(31,27,58,.22)}
+
+/* mobile fit polish */
+@media(max-width:640px){
+ .fluffy-dog{height:52vh}
+ .fluffy-label{display:none}
+ .van .paw{width:90px;opacity:.55}
+ .gc-head{padding-right:96px}
+ .gc-sticker{width:86px;height:86px;font-size:14px}
+ .hero-fluffy h1{font-size:15vw}
+}
