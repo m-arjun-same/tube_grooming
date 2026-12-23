@@ -820,3 +820,18 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
 .stories-arrows button{width:48px;height:48px;border-radius:14px;border:1px solid #3a352f;background:#1e1a17;color:#fff;font-size:19px;cursor:pointer;transition:all .25s}
 .stories-arrows button:hover{background:#e8491d;border-color:#e8491d}
 @media(max-width:640px){.stories{margin:16px 10px;padding:52px 14px 44px}.story-text{min-height:0}}
+
+/* diary height down, breadth back */
+@media(max-width:640px){
+ .groom-card-wrap{max-width:none}
+ .gc-body{gap:12px;margin-top:12px}
+ .gc-body figure img{height:150px}
+ .sticker{top:118px;width:50px;height:50px;font-size:10px}
+ .groom-card dl{row-gap:0}
+ .groom-card dl div{padding:6px 0}
+ .groom-card dd{font-size:16px;line-height:1.1}
+ .gc-every{display:inline;margin-left:10px}
+ .gc-every b{font-size:16px}
+ .groom-card footer{margin-top:12px;padding-top:12px}
+ .gc-action{gap:8px;padding-top:10px}
+}
