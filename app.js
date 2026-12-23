@@ -52,7 +52,17 @@ function showPet(i) {
   $('#gcCoat').textContent = p.coat; $('#gcCut').textContent = p.cut;
   $('#gcNotes').textContent = p.notes; $('#gcPack').textContent = p.pack;
   $('#gcEvery').textContent = p.every; $('#gcSticker').innerHTML = p.sticker;
-  $('#gcDone').innerHTML = p.done.map(d => `<i>✓ ${d}</i>`).join('');
+  $('#gcDone').innerHTML = p.done.map(d => `<button type="button" data-t="${d}">✓ ${d}</button>`).join('');
+  const INFO = { Wash:'Warm wash in the van tub, shampoo matched to the coat.', Cut:'Haircut or shave, styled to your notes.',
+    Nails:'Nail clip and file, smooth finish.', Ears:'Ear and eye clean, gentle wipes.', Teeth:'Teeth brushing for fresh breath.',
+    Trim:'Wing and feather trim, careful and calm.', Beak:'Beak filing, gentle hands.', Brush:'Brush-out for soft, tangle-free coat.' };
+  const BOOK = { Wash:0, Cut:1, Nails:2, Ears:2, Teeth:3, Trim:3, Beak:3, Brush:2 };
+  $$('#gcDone button').forEach(b => b.addEventListener('click', () => {
+    $$('#gcDone button').forEach(x => x.classList.toggle('active', x === b));
+    $('#gcInfo').textContent = b.dataset.t + ' — ' + (INFO[b.dataset.t] || 'Included in this groom.');
+    $('#gcBook').href = 'booking.html?service=' + (BOOK[b.dataset.t] ?? 3);
+    $('#gcBook').textContent = 'Book with ' + b.dataset.t + ' →';
+  }));
 }
 $$('.regular').forEach(btn => btn.addEventListener('click', () => {
   $$('.regular').forEach(b => b.classList.toggle('active', b === btn));
