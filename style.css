@@ -720,3 +720,20 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
  .gc-sticker{width:86px;height:86px;font-size:14px}
  .hero-fluffy h1{font-size:15vw}
 }
+
+/* spa menu mobile fit */
+@media(max-width:640px){
+ .groom-card{padding:20px 18px}
+ .groom-card header{font-size:11px;letter-spacing:.08em;gap:8px}
+ #gcNo{display:none}
+ .gc-body{gap:18px;margin-top:16px}
+ .gc-body figure img{height:290px}
+ .sticker{right:2px;top:238px;width:80px;height:80px;font-size:15px}
+ .groom-card dl div{gap:12px;padding:10px 0}
+ .groom-card dt{width:64px;font-size:11px}
+ .groom-card dd{font-size:21px}
+ .gc-every{margin-left:14px}
+ .gc-action p{min-width:0}
+ .card-tabs{left:10px}
+ .ct{padding:10px 14px 22px;font-size:14px}
+}
