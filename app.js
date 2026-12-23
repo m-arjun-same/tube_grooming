@@ -3,7 +3,7 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
 /* reveal on scroll (native scroll, fail-safe: content shows even if IO is absent) */
-const revealEls = $$('.reveal');
+const revealEls = window.gsap ? [] : $$('.reveal');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

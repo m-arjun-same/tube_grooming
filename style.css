@@ -540,3 +540,61 @@ section{position:relative}
  .brand{font-size:20px;gap:7px}
  .tub-ico{width:30px;height:30px}
 }
+
+/* page wipe transition */
+.page-wipe{position:fixed;inset:0;z-index:200;background:var(--blue);display:grid;place-items:center;pointer-events:none}
+.page-wipe span{font-family:var(--disp);font-size:52px;font-weight:700;letter-spacing:-.03em;color:#fff}
+.page-wipe.exit{transform:scaleY(0)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* services page */
+.svc-sec{padding:76px 41px 40px;position:relative}
+.svc-sec .size-picker{flex-wrap:wrap}
+.svc-grid{margin:64px auto 0;max-width:1280px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.svc-service{border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.svc-service:hover{transform:translateY(-6px) rotate(-.6deg)}
+.svc-service.lilac{background:var(--lilac)}.svc-service.peach{background:var(--peach)}
+.svc-service.mint{background:var(--mint)}.svc-service.yellow{background:var(--yellow)}
+.svc-photo{position:relative;height:220px}
+.svc-photo img{width:100%;height:100%;object-fit:cover}
+.svc-time{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.9)}
+.svc-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.svc-body small{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px;color:rgba(31,27,58,.6)}
+.svc-body h3{font-family:var(--disp);font-size:27px;letter-spacing:-.02em;font-weight:640;margin-top:6px}
+.svc-body p{color:rgba(31,27,58,.8);line-height:1.5;margin-top:10px;font-size:15px}
+.svc-foot{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between}
+.svc-foot b{font-family:var(--disp);font-size:30px;letter-spacing:-.02em}
+.svc-foot .reserve{background:rgba(255,255,255,.75)}
+.svc-included{padding:110px 41px 30px}
+.included-grid{margin:60px auto 0;max-width:1280px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.svc-card{border-radius:26px;padding:32px 30px 36px}
+.svc-card.lilac{background:var(--lilac)}.svc-card.peach{background:var(--peach)}
+.svc-card.mint{background:var(--mint)}.svc-card.yellow{background:var(--yellow)}
+.svc-card h3{font-family:var(--disp);font-size:27px;letter-spacing:-.02em;font-weight:640}
+.svc-card .hand{margin-top:6px}
+.svc-card ul{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.svc-card li{display:flex;gap:11px;line-height:1.45;color:rgba(31,27,58,.85)}
+.svc-card li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--deep)}
+.svc-faq{padding:110px 41px 130px;position:relative;overflow:hidden}
+.svc-faq .paw-lilac{top:60px;left:-70px;width:230px;color:var(--lilac)}
+.faq-list{margin-top:54px;max-width:880px;position:relative;z-index:1}
+.faq-item{border-bottom:2px dashed #E7DCC8}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:26px 4px;font-family:var(--disp);font-size:25px;font-weight:620;letter-spacing:-.015em}
+.faq-q span{flex:none;width:42px;height:42px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font-size:24px}
+.faq-a{height:0;opacity:0;overflow:hidden}
+.faq-a p{padding:0 4px 28px;color:var(--mut);line-height:1.65;max-width:720px}
+.faq-a a{color:var(--deep);font-weight:700;border-bottom:2px solid currentColor}
+.svc-cta{margin-top:100px}
+@media(max-width:1100px){.svc-grid,.included-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .svc-sec{padding:54px 16px 20px}
+ .svc-included{padding:80px 16px 10px}
+ .svc-faq{padding:80px 16px 100px}
+ .faq-q{font-size:20px}
+ .page-wipe span{font-size:38px}
+}
+@media(max-width:560px){.svc-grid,.included-grid{grid-template-columns:1fr}}
+/* GSAP owns transforms when loaded — CSS transitions would fight it */
+html.gsap-on .hcard,html.gsap-on .size,html.gsap-on .tag,html.gsap-on .regular,
+html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap-on .reveal{transition:none}
