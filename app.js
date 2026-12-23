@@ -71,3 +71,14 @@ row.addEventListener('scroll', () => {
 }, { passive: true });
 
 $('#year').textContent = new Date().getFullYear();
+
+// before/after slider
+const ba=document.getElementById('baSlider');
+if(ba){const r=ba.querySelector('input'),b=ba.querySelector('.ba-before'),hd=ba.querySelector('.ba-handle'),im=b.querySelector('img');
+ const set=()=>{b.style.width=r.value+'%';hd.style.left=r.value+'%';im.style.width=ba.clientWidth+'px';};
+ r.addEventListener('input',set);addEventListener('resize',set);set();}
+// faq
+document.querySelectorAll('.faq-item button').forEach(btn=>btn.addEventListener('click',()=>{
+ const it=btn.parentElement,was=it.classList.contains('open');
+ document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));
+ if(!was)it.classList.add('open');}));
