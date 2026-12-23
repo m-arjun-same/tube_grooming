@@ -780,3 +780,18 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
  .card-tabs{left:16px}
  .ct{padding:8px 12px 20px;font-size:13px}
 }
+
+/* booking calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-head strong{font-size:18px}
+.cal-nav{width:38px;height:38px;border-radius:50%;border:1.5px solid #d9d2f2;background:#fff;font-size:20px;cursor:pointer;color:#3B3BBF}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;max-width:460px}
+.cal-dow{text-align:center;font-size:12px;font-weight:700;color:#8a84ad;padding:4px 0}
+.cal-day{aspect-ratio:1;border-radius:14px;border:1.5px solid #e6e0f5;background:#fff;font:inherit;font-weight:600;cursor:pointer;transition:all .2s}
+.cal-day:hover:not(:disabled){border-color:#5A5AE5;transform:translateY(-2px)}
+.cal-day.today{border-color:#e8491d;color:#e8491d}
+.cal-day.active{background:#5A5AE5;color:#fff;border-color:#5A5AE5}
+.cal-day:disabled{opacity:.28;cursor:default}
+
+#days{display:block}

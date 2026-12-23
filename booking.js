@@ -88,23 +88,40 @@ function pickGroup(id, key) {
 pickGroup('temperament', 'temperament');
 pickGroup('payment', 'payment');
 
-/* days: next 7, starting today */
-const dayFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
-const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+/* calendar: this month + next, past days disabled */
 const fullFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-const days = Array.from({ length: 7 }, (_, i) => {
-  const d = new Date(); d.setDate(d.getDate() + i); return d;
-});
-$('#days').innerHTML = days.map((d, i) => `
-  <button type="button" class="day" data-day="${i}" role="radio" aria-checked="false">
-    <small>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : dayFmt.format(d)}</small>
-    <strong>${d.getDate()}</strong><small>${dateFmt.format(d).split(' ')[1]}</small>
-  </button>`).join('');
-$$('#days .day').forEach(b => b.addEventListener('click', () => {
-  $$('#days .day').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b); });
-  state.day = days[+b.dataset.day];
-  renderSlots(); updateSummary();
-}));
+const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+let calOffset = 0;
+function renderCalendar() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const base = new Date(today.getFullYear(), today.getMonth() + calOffset, 1);
+  const firstDow = (base.getDay() + 6) % 7; // Monday first
+  const count = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+  let cells = '<span class="cal-dow">Mo</span><span class="cal-dow">Tu</span><span class="cal-dow">We</span><span class="cal-dow">Th</span><span class="cal-dow">Fr</span><span class="cal-dow">Sa</span><span class="cal-dow">Su</span>';
+  for (let i = 0; i < firstDow; i++) cells += '<span></span>';
+  for (let d = 1; d <= count; d++) {
+    const date = new Date(base.getFullYear(), base.getMonth(), d);
+    const past = date < today;
+    const sel = state.day && date.toDateString() === state.day.toDateString();
+    const isToday = date.toDateString() === today.toDateString();
+    cells += `<button type="button" class="cal-day${sel ? ' active' : ''}${isToday ? ' today' : ''}" data-date="${date.toISOString()}" ${past ? 'disabled' : ''} role="radio" aria-checked="${sel}">${d}</button>`;
+  }
+  $('#days').innerHTML = `
+    <div class="cal-head">
+      <button type="button" class="cal-nav" id="calPrev" ${calOffset === 0 ? 'disabled' : ''} aria-label="Previous month">‹</button>
+      <strong>${monthFmt.format(base)}</strong>
+      <button type="button" class="cal-nav" id="calNext" ${calOffset === 1 ? 'disabled' : ''} aria-label="Next month">›</button>
+    </div>
+    <div class="cal-grid">${cells}</div>`;
+  const prev = $('#calPrev'), next = $('#calNext');
+  if (prev) prev.addEventListener('click', () => { calOffset--; renderCalendar(); });
+  if (next) next.addEventListener('click', () => { calOffset++; renderCalendar(); });
+  $$('#days .cal-day:not([disabled])').forEach(b => b.addEventListener('click', () => {
+    state.day = new Date(b.dataset.date);
+    renderCalendar(); renderSlots(); updateSummary();
+  }));
+}
+renderCalendar();
 
 /* slots within 9 AM – 9 PM; today's past slots disabled */
 const SLOTS = ['9:00 AM', '10:30 AM', '12:00 PM', '1:30 PM', '3:00 PM', '4:30 PM', '6:00 PM', '7:30 PM'];
