@@ -835,3 +835,17 @@ html.gsap-on .pet-type,html.gsap-on .package,html.gsap-on .svc-service,html.gsap
  .groom-card footer{margin-top:12px;padding-top:12px}
  .gc-action{gap:8px;padding-top:10px}
 }
+
+/* diary height more down */
+@media(max-width:640px){
+ .groom-card{padding:13px 15px 14px}
+ .gc-body figure img{height:108px}
+ .sticker{top:82px;width:44px;height:44px;font-size:9px}
+ .groom-card dl div:nth-child(3),.groom-card dl div:nth-child(4),.groom-card dl div:nth-child(5){grid-column:auto}
+ .groom-card dl div:nth-child(6){grid-column:1/-1}
+ .groom-card dd{font-size:15px}
+ .groom-card header{font-size:10px}
+ .done button{padding:5px 10px;font-size:11.5px}
+ .gc-action p{font-size:13px}
+ .gc-action .btn{padding:11px 18px}
+}
